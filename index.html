@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="es" class="h-full">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora de Comisiones Inmobiliarias</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            box-sizing: border-box;
+        }
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        .card-shadow {
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        .input-focus:focus {
+            transform: translateY(-2px);
+            transition: all 0.3s ease;
+        }
+        .result-card {
+            background: linear-gradient(145deg, #ffffff, #f8fafc);
+            border: 1px solid #e2e8f0;
+        }
+    </style>
+</head>
+<body class="h-full gradient-bg font-sans">
+    <div class="min-h-full py-8 px-4">
+        <div class="max-w-4xl mx-auto">
+            <!-- Header -->
+            <div class="text-center mb-8">
+                <!-- Agent Profile Section -->
+                <div class="mb-6">
+                    <h1 class="text-3xl font-bold text-white mb-2">Herramientas de Agente Inmobiliario RE/MAX MAGNA</h1>
+                    <p class="text-xl text-blue-100 mb-4">Vladimir Varón Rodas</p>
+                    <!-- Profile Photo Placeholder -->
+                    <div class="flex justify-center mb-4">
+                        <div class="w-32 h-32 bg-white rounded-full border-4 border-white shadow-lg flex items-center justify-center">
+                            <!-- Aquí puedes colocar tu foto con: <img src="tu-foto.jpg" alt="Vladimir Varón Rodas" class="w-full h-full rounded-full object-cover"> -->
+                            <div class="text-gray-400 text-center">
+                                <svg class="w-16 h-16 mx-auto mb-2" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clip-rule="evenodd"></path>
+                                </svg>
+                                <p class="text-xs">Foto de Perfil</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Calculator Title -->
+                <h2 class="text-4xl font-bold text-white mb-2">🏠 Calculadora Inmobiliaria</h2>
+                <p class="text-xl text-blue-100">Calcula comisiones y ganancias al instante</p>
+            </div>
+
+            <!-- Main Calculator Card -->
+            <div class="bg-white rounded-2xl card-shadow p-8 mb-8">
+                <h2 class="text-2xl font-semibold text-gray-800 mb-6 text-center">Datos del Inmueble</h2>
+                
+                <div class="grid md:grid-cols-3 gap-6 mb-8">
+                    <!-- Monto del Inmueble -->
+                    <div class="space-y-2">
+                        <label class="block text-sm font-medium text-gray-700">Precio del Inmueble (USD)</label>
+                        <div class="relative">
+                            <span class="absolute left-3 top-3 text-gray-500 font-semibold">$</span>
+                            <input 
+                                type="number" 
+                                id="precioUSD" 
+                                class="w-full pl-8 pr-4 py-3 border-2 border-gray-200 rounded-lg focus:border-blue-500 focus:outline-none input-focus text-lg"
+                                placeholder="0.00"
+                                step="0.01"
+                                oninput="calcular()"
+                            >
+                        </div>
+                    </div>
+
+                    <!-- Porcentaje de Comisión -->
+                    <div class="space-y-2">
+                        <label class="block text-sm font-medium text-gray-700">Comisión (%)</label>
+                        <div class="relative">
+                            <input 
+                                type="number" 
+                                id="comision" 
+                                class="w-full px-4 py-3 border-2 border-gray-200 rounded-lg focus:border-blue-500 focus:outline-none input-focus text-lg"
+                                placeholder="5.0"
+                                step="0.1"
+                                value="5"
+                                oninput="calcular()"
+                            >
+                            <span class="absolute right-3 top-3 text-gray-500 font-semibold">%</span>
+                        </div>
+                    </div>
+
+                    <!-- Tipo de Cambio -->
+                    <div class="space-y-2">
+                        <label class="block text-sm font-medium text-gray-700">Tipo de Cambio (Bs/USD)</label>
+                        <div class="relative">
+                            <span class="absolute left-3 top-3 text-gray-500 font-semibold">Bs</span>
+                            <input 
+                                type="number" 
+                                id="tipoCambio" 
+                                class="w-full pl-10 pr-4 py-3 border-2 border-gray-200 rounded-lg focus:border-blue-500 focus:outline-none input-focus text-lg"
+                                placeholder="6.96"
+                                step="0.01"
+                                value="6.96"
+                                oninput="calcular()"
+                            >
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Results Section -->
+                <div class="grid md:grid-cols-2 gap-6">
+                    <!-- Información del Inmueble -->
+                    <div class="result-card rounded-xl p-6">
+                        <h3 class="text-lg font-semibold text-gray-800 mb-4 flex items-center">
+                            🏡 Información del Inmueble
+                        </h3>
+                        <div class="space-y-3">
+                            <div class="flex justify-between items-center py-2 border-b border-gray-100">
+                                <span class="text-gray-600">Precio en USD:</span>
+                                <span class="font-semibold text-green-600" id="precioUSDDisplay">$0.00</span>
+                            </div>
+                            <div class="flex justify-between items-center py-2 border-b border-gray-100">
+                                <span class="text-gray-600">Precio en Bolivianos:</span>
+                                <span class="font-semibold text-blue-600" id="precioBsDisplay">Bs 0.00</span>
+                            </div>
+                            <div class="flex justify-between items-center py-2">
+                                <span class="text-gray-600">Comisión aplicada:</span>
+                                <span class="font-semibold text-purple-600" id="comisionDisplay">0%</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Cálculos de Comisión -->
+                    <div class="result-card rounded-xl p-6">
+                        <h3 class="text-lg font-semibold text-gray-800 mb-4 flex items-center">
+                            💰 Comisiones y Ganancias
+                        </h3>
+                        <div class="space-y-3">
+                            <div class="flex justify-between items-center py-2 border-b border-gray-100">
+                                <span class="text-gray-600">Comisión en USD:</span>
+                                <span class="font-semibold text-orange-600" id="comisionUSD">$0.00</span>
+                            </div>
+                            <div class="flex justify-between items-center py-2 border-b border-gray-100">
+                                <span class="text-gray-600">Comisión en Bs:</span>
+                                <span class="font-semibold text-orange-600" id="comisionBs">Bs 0.00</span>
+                            </div>
+                            <div class="flex justify-between items-center py-2 bg-green-50 rounded-lg px-3">
+                                <span class="text-gray-700 font-medium">Ganancia del Cliente:</span>
+                                <div class="text-right">
+                                    <div class="font-bold text-green-700" id="gananciaUSD">$0.00</div>
+                                    <div class="text-sm text-green-600" id="gananciaBs">Bs 0.00</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Summary Card -->
+                <div class="mt-6 bg-gradient-to-r from-blue-50 to-purple-50 rounded-xl p-6 border border-blue-200">
+                    <h3 class="text-lg font-semibold text-gray-800 mb-3 text-center">📊 Resumen de la Operación</h3>
+                    <div class="grid md:grid-cols-3 gap-4 text-center">
+                        <div class="bg-white rounded-lg p-4">
+                            <div class="text-2xl font-bold text-blue-600" id="summaryPrecio">$0</div>
+                            <div class="text-lg font-semibold text-blue-500" id="summaryPrecioBs">Bs 0</div>
+                            <div class="text-sm text-gray-600">Precio Total</div>
+                        </div>
+                        <div class="bg-white rounded-lg p-4">
+                            <div class="text-2xl font-bold text-orange-600" id="summaryComision">$0</div>
+                            <div class="text-lg font-semibold text-orange-500" id="summaryComisionBs">Bs 0</div>
+                            <div class="text-sm text-gray-600">Tu Comisión</div>
+                        </div>
+                        <div class="bg-white rounded-lg p-4">
+                            <div class="text-2xl font-bold text-green-600" id="summaryGanancia">$0</div>
+                            <div class="text-lg font-semibold text-green-500" id="summaryGananciaBs">Bs 0</div>
+                            <div class="text-sm text-gray-600">Ganancia Cliente</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Footer -->
+            <div class="text-center text-white relative">
+                <p class="text-sm opacity-80">Calculadora profesional para agentes inmobiliarios</p>
+                <!-- Botón secreto -->
+                <button 
+                    onclick="mostrarAccesoSecreto()" 
+                    class="absolute bottom-0 left-0 w-8 h-8 bg-transparent hover:bg-white hover:bg-opacity-10 rounded-full transition-all duration-300 opacity-30 hover:opacity-100"
+                    title="Acceso especial"
+                >
+                    🔐
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de acceso secreto -->
+    <div id="modalAcceso" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50">
+        <div class="bg-white rounded-lg p-6 max-w-sm w-full mx-4">
+            <h3 class="text-lg font-semibold text-gray-800 mb-4">Acceso Restringido</h3>
+            <input 
+                type="password" 
+                id="passwordInput" 
+                placeholder="Ingrese la contraseña"
+                class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-blue-500 mb-4"
+                onkeypress="if(event.key==='Enter') verificarPassword()"
+            >
+            <div class="flex gap-2">
+                <button 
+                    onclick="verificarPassword()" 
+                    class="flex-1 bg-blue-600 text-white py-2 px-4 rounded-lg hover:bg-blue-700 transition-colors"
+                >
+                    Acceder
+                </button>
+                <button 
+                    onclick="cerrarModal()" 
+                    class="flex-1 bg-gray-300 text-gray-700 py-2 px-4 rounded-lg hover:bg-gray-400 transition-colors"
+                >
+                    Cancelar
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sección secreta -->
+    <div id="seccionSecreta" class="hidden min-h-full py-8 px-4 gradient-bg">
+        <div class="max-w-4xl mx-auto">
+            <!-- Header Secreto -->
+            <div class="text-center mb-8">
+                <div class="mb-6">
+                    <h1 class="text-3xl font-bold text-white mb-2">Cálculo de comisiones RE/MAX MAGNA</h1>
+                    <p class="text-xl text-blue-100 mb-4">Vladimir Varón Rodas</p>
+                    <div class="flex justify-center mb-4">
+                        <div class="w-32 h-32 bg-white rounded-full border-4 border-white shadow-lg flex items-center justify-center">
+                            <div class="text-gray-400 text-center">
+                                <svg class="w-16 h-16 mx-auto mb-2" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clip-rule="evenodd"></path>
+                                </svg>
+                                <p class="text-xs">Foto de Perfil</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <h2 class="text-4xl font-bold text-white mb-2">🏠 Calculadora Inmobiliaria</h2>
+                <p class="text-xl text-blue-100">Distribución detallada de comisiones</p>
+                
+                <!-- Botón para volver -->
+                <button 
+                    onclick="volverAInicio()" 
+                    class="mt-4 bg-white bg-opacity-20 text-white px-4 py-2 rounded-lg hover:bg-opacity-30 transition-all"
+                >
+                    ← Volver al inicio
+                </button>
+            </div>
+
+            <!-- Calculadora secreta -->
+            <div class="bg-white rounded-2xl card-shadow p-8 mb-8">
+                <h2 class="text-2xl font-semibold text-gray-800 mb-6 text-center">Datos del Inmueble</h2>
+                
+                <div class="grid md:grid-cols-3 gap-6 mb-8">
+                    <div class="space-y-2">
+                        <label class="block text-sm font-medium text-gray-700">Precio del Inmueble (USD)</label>
+                        <div class="relative">
+                            <span class="absolute left-3 top-3 text-gray-500 font-semibold">$</span>
+                            <input 
+                                type="number" 
+                                id="precioUSDSecreto" 
+                                class="w-full pl-8 pr-4 py-3 border-2 border-gray-200 rounded-lg focus:border-blue-500 focus:outline-none input-focus text-lg"
+                                placeholder="0.00"
+                                step="0.01"
+                                oninput="calcularSecreto()"
+                            >
+                        </div>
+                    </div>
+
+                    <div class="space-y-2">
+                        <label class="block text-sm font-medium text-gray-700">Comisión (%)</label>
+                        <div class="relative">
+                            <input 
+                                type="number" 
+                                id="comisionSecreto" 
+                                class="w-full px-4 py-3 border-2 border-gray-200 rounded-lg focus:border-blue-500 focus:outline-none input-focus text-lg"
+                                placeholder="5.0"
+                                step="0.1"
+                                value="5"
+                                oninput="calcularSecreto()"
+                            >
+                            <span class="absolute right-3 top-3 text-gray-500 font-semibold">%</span>
+                        </div>
+                    </div>
+
+                    <div class="space-y-2">
+                        <label class="block text-sm font-medium text-gray-700">Tipo de Cambio (Bs/USD)</label>
+                        <div class="relative">
+                            <span class="absolute left-3 top-3 text-gray-500 font-semibold">Bs</span>
+                            <input 
+                                type="number" 
+                                id="tipoCambioSecreto" 
+                                class="w-full pl-10 pr-4 py-3 border-2 border-gray-200 rounded-lg focus:border-blue-500 focus:outline-none input-focus text-lg"
+                                placeholder="6.96"
+                                step="0.01"
+                                value="6.96"
+                                oninput="calcularSecreto()"
+                            >
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Distribución de comisiones -->
+                <div class="bg-gradient-to-r from-red-50 to-blue-50 rounded-xl p-6 border border-red-200">
+                    <h3 class="text-lg font-semibold text-gray-800 mb-4 text-center">💰 Distribución de Comisiones RE/MAX</h3>
+                    
+                    <div class="space-y-4">
+                        <!-- Comisión total -->
+                        <div class="bg-white rounded-lg p-4 border-l-4 border-blue-500">
+                            <div class="flex justify-between items-center">
+                                <span class="font-semibold text-gray-700">Comisión Total:</span>
+                                <div class="text-right">
+                                    <div class="text-xl font-bold text-blue-600" id="comisionTotalSecreto">$0.00</div>
+                                    <div class="text-sm text-blue-500" id="comisionTotalSecretoBs">Bs 0.00</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- RE/MAX BOLIVIA (10%) -->
+                        <div class="bg-white rounded-lg p-4 border-l-4 border-red-500">
+                            <div class="flex justify-between items-center">
+                                <span class="font-semibold text-gray-700">RE/MAX BOLIVIA (10%):</span>
+                                <div class="text-right">
+                                    <div class="text-lg font-bold text-red-600" id="remaxBolivia">$0.00</div>
+                                    <div class="text-sm text-red-500" id="remaxBoliviaBs">Bs 0.00</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Restante después de RE/MAX BOLIVIA -->
+                        <div class="bg-white rounded-lg p-4 border-l-4 border-green-500">
+                            <div class="flex justify-between items-center">
+                                <span class="font-semibold text-gray-700">Restante (90%):</span>
+                                <div class="text-right">
+                                    <div class="text-lg font-bold text-green-600" id="restante90">$0.00</div>
+                                    <div class="text-sm text-green-500" id="restante90Bs">Bs 0.00</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- RE/MAX MAGNA (50% del restante) -->
+                        <div class="bg-white rounded-lg p-4 border-l-4 border-purple-500">
+                            <div class="flex justify-between items-center">
+                                <span class="font-semibold text-gray-700">RE/MAX MAGNA (50% del restante):</span>
+                                <div class="text-right">
+                                    <div class="text-lg font-bold text-purple-600" id="remaxMagna">$0.00</div>
+                                    <div class="text-sm text-purple-500" id="remaxMagnaBs">Bs 0.00</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Restante para agentes -->
+                        <div class="bg-white rounded-lg p-4 border-l-4 border-orange-500">
+                            <div class="flex justify-between items-center">
+                                <span class="font-semibold text-gray-700">Para Agentes (50% del restante):</span>
+                                <div class="text-right">
+                                    <div class="text-lg font-bold text-orange-600" id="paraAgentes">$0.00</div>
+                                    <div class="text-sm text-orange-500" id="paraAgentesBs">Bs 0.00</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- División entre captador y vendedor -->
+                        <div class="grid md:grid-cols-2 gap-4">
+                            <div class="bg-white rounded-lg p-4 border-l-4 border-teal-500">
+                                <div class="text-center">
+                                    <span class="font-semibold text-gray-700">EL CAPTADOR (50%):</span>
+                                    <div class="text-lg font-bold text-teal-600" id="captador">$0.00</div>
+                                    <div class="text-sm text-teal-500" id="captadorBs">Bs 0.00</div>
+                                </div>
+                            </div>
+                            <div class="bg-white rounded-lg p-4 border-l-4 border-indigo-500">
+                                <div class="text-center">
+                                    <span class="font-semibold text-gray-700">EL VENDEDOR (50%):</span>
+                                    <div class="text-lg font-bold text-indigo-600" id="vendedor">$0.00</div>
+                                    <div class="text-sm text-indigo-500" id="vendedorBs">Bs 0.00</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function formatNumber(num) {
+            return new Intl.NumberFormat('es-BO', {
+                minimumFractionDigits: 2,
+                maximumFractionDigits: 2
+            }).format(num);
+        }
+
+        function calcular() {
+            const precioUSD = parseFloat(document.getElementById('precioUSD').value) || 0;
+            const comisionPorcentaje = parseFloat(document.getElementById('comision').value) || 0;
+            const tipoCambio = parseFloat(document.getElementById('tipoCambio').value) || 0;
+
+            // Cálculos principales
+            const precioBs = precioUSD * tipoCambio;
+            const comisionUSD = precioUSD * (comisionPorcentaje / 100);
+            const comisionBs = comisionUSD * tipoCambio;
+            const gananciaClienteUSD = precioUSD - comisionUSD;
+            const gananciaClienteBs = gananciaClienteUSD * tipoCambio;
+
+            // Actualizar displays de información del inmueble
+            document.getElementById('precioUSDDisplay').textContent = `$${formatNumber(precioUSD)}`;
+            document.getElementById('precioBsDisplay').textContent = `Bs ${formatNumber(precioBs)}`;
+            document.getElementById('comisionDisplay').textContent = `${comisionPorcentaje}%`;
+
+            // Actualizar displays de comisiones y ganancias
+            document.getElementById('comisionUSD').textContent = `$${formatNumber(comisionUSD)}`;
+            document.getElementById('comisionBs').textContent = `Bs ${formatNumber(comisionBs)}`;
+            document.getElementById('gananciaUSD').textContent = `$${formatNumber(gananciaClienteUSD)}`;
+            document.getElementById('gananciaBs').textContent = `Bs ${formatNumber(gananciaClienteBs)}`;
+
+            // Actualizar resumen
+            document.getElementById('summaryPrecio').textContent = `$${formatNumber(precioUSD)}`;
+            document.getElementById('summaryPrecioBs').textContent = `Bs ${formatNumber(precioBs)}`;
+            document.getElementById('summaryComision').textContent = `$${formatNumber(comisionUSD)}`;
+            document.getElementById('summaryComisionBs').textContent = `Bs ${formatNumber(comisionBs)}`;
+            document.getElementById('summaryGanancia').textContent = `$${formatNumber(gananciaClienteUSD)}`;
+            document.getElementById('summaryGananciaBs').textContent = `Bs ${formatNumber(gananciaClienteBs)}`;
+        }
+
+        // Funciones para la sección secreta
+        function mostrarAccesoSecreto() {
+            document.getElementById('modalAcceso').classList.remove('hidden');
+            document.getElementById('modalAcceso').classList.add('flex');
+            document.getElementById('passwordInput').focus();
+        }
+
+        function cerrarModal() {
+            document.getElementById('modalAcceso').classList.add('hidden');
+            document.getElementById('modalAcceso').classList.remove('flex');
+            document.getElementById('passwordInput').value = '';
+        }
+
+        function verificarPassword() {
+            const password = document.getElementById('passwordInput').value;
+            if (password === 'comisionesremax') {
+                cerrarModal();
+                mostrarSeccionSecreta();
+            } else {
+                alert('Contraseña incorrecta');
+                document.getElementById('passwordInput').value = '';
+            }
+        }
+
+        function mostrarSeccionSecreta() {
+            document.querySelector('.max-w-4xl').style.display = 'none';
+            document.getElementById('seccionSecreta').classList.remove('hidden');
+            calcularSecreto();
+        }
+
+        function volverAInicio() {
+            document.getElementById('seccionSecreta').classList.add('hidden');
+            document.querySelector('.max-w-4xl').style.display = 'block';
+        }
+
+        function calcularSecreto() {
+            const precioUSD = parseFloat(document.getElementById('precioUSDSecreto').value) || 0;
+            const comisionPorcentaje = parseFloat(document.getElementById('comisionSecreto').value) || 0;
+            const tipoCambio = parseFloat(document.getElementById('tipoCambioSecreto').value) || 0;
+
+            // Cálculos de distribución
+            const comisionTotal = precioUSD * (comisionPorcentaje / 100);
+            const comisionTotalBs = comisionTotal * tipoCambio;
+
+            // RE/MAX BOLIVIA (10% de la comisión total)
+            const remaxBoliviaUSD = comisionTotal * 0.10;
+            const remaxBoliviaBs = remaxBoliviaUSD * tipoCambio;
+
+            // Restante después de RE/MAX BOLIVIA (90%)
+            const restante90USD = comisionTotal - remaxBoliviaUSD;
+            const restante90Bs = restante90USD * tipoCambio;
+
+            // RE/MAX MAGNA (50% del restante)
+            const remaxMagnaUSD = restante90USD * 0.50;
+            const remaxMagnaBs = remaxMagnaUSD * tipoCambio;
+
+            // Para agentes (50% del restante)
+            const paraAgentesUSD = restante90USD * 0.50;
+            const paraAgentesBs = paraAgentesUSD * tipoCambio;
+
+            // División entre captador y vendedor (50% cada uno)
+            const captadorUSD = paraAgentesUSD * 0.50;
+            const captadorBs = captadorUSD * tipoCambio;
+            const vendedorUSD = paraAgentesUSD * 0.50;
+            const vendedorBs = vendedorUSD * tipoCambio;
+
+            // Actualizar displays
+            document.getElementById('comisionTotalSecreto').textContent = `$${formatNumber(comisionTotal)}`;
+            document.getElementById('comisionTotalSecretoBs').textContent = `Bs ${formatNumber(comisionTotalBs)}`;
+            
+            document.getElementById('remaxBolivia').textContent = `$${formatNumber(remaxBoliviaUSD)}`;
+            document.getElementById('remaxBoliviaBs').textContent = `Bs ${formatNumber(remaxBoliviaBs)}`;
+            
+            document.getElementById('restante90').textContent = `$${formatNumber(restante90USD)}`;
+            document.getElementById('restante90Bs').textContent = `Bs ${formatNumber(restante90Bs)}`;
+            
+            document.getElementById('remaxMagna').textContent = `$${formatNumber(remaxMagnaUSD)}`;
+            document.getElementById('remaxMagnaBs').textContent = `Bs ${formatNumber(remaxMagnaBs)}`;
+            
+            document.getElementById('paraAgentes').textContent = `$${formatNumber(paraAgentesUSD)}`;
+            document.getElementById('paraAgentesBs').textContent = `Bs ${formatNumber(paraAgentesBs)}`;
+            
+            document.getElementById('captador').textContent = `$${formatNumber(captadorUSD)}`;
+            document.getElementById('captadorBs').textContent = `Bs ${formatNumber(captadorBs)}`;
+            
+            document.getElementById('vendedor').textContent = `$${formatNumber(vendedorUSD)}`;
+            document.getElementById('vendedorBs').textContent = `Bs ${formatNumber(vendedorBs)}`;
+        }
+
+        // Inicializar cálculos al cargar la página
+        window.onload = function() {
+            calcular();
+        };
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'98f93ea8e00f116e',t:'MTc2MDYzNTQxNC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
